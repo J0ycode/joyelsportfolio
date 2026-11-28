@@ -304,3 +304,12 @@ section { position: relative; }
   .tile { margin-bottom: 8px; }
   .marquee { display: none; }
 }
+
+/* ── Mobile usability ── */
+@media (max-width: 600px) {
+  .brand { display: inline-flex; align-items: center; min-height: 44px; }
+  .mail { display: inline-block; padding: 8px 0; word-break: normal; overflow-wrap: anywhere; font-size: 22px; }
+  .frame-url { font-size: 12px; }
+  html { -webkit-text-size-adjust: 100%; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+}

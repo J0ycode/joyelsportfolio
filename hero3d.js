@@ -86,7 +86,7 @@ function init() {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const mobile = w < 900;
-    group.position.set(mobile ? 0 : 2.4, mobile ? -0.6 : -0.4, 0);
+    group.position.set(mobile ? 1.6 : 3.2, mobile ? -0.6 : -0.4, 0);
     group.scale.setScalar(mobile ? 0.42 : 1);
   }
   new ResizeObserver(layout).observe(hero);
