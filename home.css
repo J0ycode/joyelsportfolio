@@ -280,3 +280,27 @@ section { position: relative; }
   .chip-1 { display: none; }
 }
 .tile-media.staged .tag { z-index: 4; }
+
+/* ── Mobile polish ── */
+@media (max-width: 600px) {
+  .hud-nav a, .links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .links { gap: 16px; }
+  .hero-mono { line-height: 1.6; }
+  .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hero-ctas .btn { justify-content: center; text-align: center; padding-left: 12px; padding-right: 12px; }
+  .hero-ctas .btn:first-child { grid-column: 1 / -1; }
+  #hero3d { opacity: 0.55; }
+  .cf input, .cf textarea { font-size: 16px; }
+  .cf .btn { justify-self: stretch; text-align: center; }
+}
+
+/* ── Mobile minimal ── */
+@media (max-width: 600px) {
+  .hud-bottom { display: none; }
+  .foot { padding-bottom: 32px; }
+  .cover-chip { display: none; }
+  .tile-info p:not(.impact):not(.stack) { display: none; }
+  .tile-info .stack { font-size: 12px; }
+  .tile { margin-bottom: 8px; }
+  .marquee { display: none; }
+}
