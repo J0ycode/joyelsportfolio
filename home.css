@@ -313,3 +313,19 @@ section { position: relative; }
   html { -webkit-text-size-adjust: 100%; }
   a, button { -webkit-tap-highlight-color: transparent; }
 }
+
+/* ── Mobile UX: rhythm, readable header ── */
+@media (max-width: 600px) {
+  .hud-top {
+    background: rgba(15, 17, 17, 0.72);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top);
+  }
+  main section.section { padding-top: 72px; padding-bottom: 56px; }
+  html { scroll-padding-top: calc(var(--hud-h) + 12px); }
+  .rows > * { padding: 20px 0; }
+  .chips { gap: 6px; }
+  .chips li { padding: 6px 10px; font-size: 12px; }
+  .stack-group { margin-bottom: 28px; }
+}

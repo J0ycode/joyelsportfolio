@@ -12,11 +12,13 @@ function webglOK() {
   catch (e) { return false; }
 }
 
-if (hero && canvas && webglOK() && !reduced) init();
+const saveData = navigator.connection && navigator.connection.saveData;
+if (hero && canvas && webglOK() && !reduced && !saveData) init();
 
 function init() {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 900 ? 1.5 : 2));
+  const small = innerWidth < 900;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, alpha: true, powerPreference: small ? 'default' : 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
 
