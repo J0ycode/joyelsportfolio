@@ -399,7 +399,7 @@
   const initRoleCycle = () => {
     const el = $('#roleCycle');
     if (!el) return;
-    const roles = ['systems.', 'startups.', 'solutions.', 'empires.', 'futures.'];
+    const roles = ['web apps.', 'REST APIs.', 'dashboards.', 'billing systems.', 'products.'];
     let idx = 0, charIdx = 0, deleting = false;
     const type = () => {
       const cur = roles[idx];
@@ -706,14 +706,13 @@
         if (f.type === 'email' && f.value && !/\S+@\S+\.\S+/.test(f.value)) { f.classList.add('error'); valid = false; }
       });
       if (!valid) return;
-      btn.disabled = true;
+      const val = n => (form.elements[n] ? form.elements[n].value.trim() : '');
+      const subject = val('subject') || ('Portfolio enquiry from ' + val('name'));
+      const body = val('message') + '\n\n- ' + val('name') + ' (' + val('email') + ')';
+      window.location.href = 'mailto:joyel2me@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       const orig = btn.innerHTML;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>&nbsp; Sending...';
-      setTimeout(() => {
-        btn.innerHTML = '<i class="fas fa-check"></i>&nbsp; Message Sent!';
-        btn.classList.add('success'); form.reset();
-        setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('success'); btn.disabled = false; }, 4000);
-      }, 1800);
+      btn.innerHTML = '<i class="fas fa-envelope-open-text"></i>&nbsp; Opening your mail app...';
+      setTimeout(() => { btn.innerHTML = orig; }, 4000);
     });
     $$('.form-field input,.form-field textarea', form).forEach(f => {
       f.addEventListener('blur', () => {

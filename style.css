@@ -2079,3 +2079,82 @@ body.cursor-hover .cursor-dot {
     transition-duration: 0.01ms !important;
   }
 }
+/* ══════════════════════════════════
+   RECRUITER UPGRADE — resume, experience, beyond-code, project cards
+══════════════════════════════════ */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.nav-resume {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.45rem 1rem; border-radius: var(--r-full);
+  border: 1px solid var(--border-hi); background: var(--gold-dim);
+  color: var(--gold-light); font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; transition: background 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
+}
+.nav-resume:hover, .nav-resume:focus-visible { background: var(--gold); color: #050508; box-shadow: var(--glow-gold); }
+@media (max-width: 768px) { .nav-resume span { display: none; } .nav-resume { padding: 0.45rem 0.7rem; } }
+
+.hero-actions { flex-wrap: wrap; }
+
+/* Experience timeline */
+.exp-timeline {
+  list-style: none; margin: 2.5rem 0 0; padding: 0 0 0 1.75rem;
+  position: relative; display: grid; gap: 1.25rem;
+}
+.exp-timeline::before {
+  content: ''; position: absolute; left: 0.45rem; top: 0.5rem; bottom: 0.5rem; width: 2px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+.exp-item { position: relative; padding: 1.5rem 1.75rem; }
+.exp-item::before {
+  content: ''; position: absolute; left: calc(-1.75rem + 0.1rem); top: 1.85rem;
+  width: 0.8rem; height: 0.8rem; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 12px var(--gold-glow);
+}
+.exp-when {
+  font-family: var(--font-alt); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold);
+}
+.exp-item h3 { margin: 0.35rem 0 0.15rem; font-size: 1.25rem; color: var(--text); }
+.exp-role { margin: 0 0 0.6rem; color: var(--gold-light); font-weight: 500; font-size: 0.92rem; }
+.exp-item p:last-child { margin: 0; color: var(--text-muted); line-height: 1.6; }
+@media (min-width: 900px) { .exp-timeline { grid-template-columns: 1fr 1fr; padding-left: 0; } .exp-timeline::before, .exp-item::before { display: none; } .exp-item { border-top: 2px solid var(--gold); } }
+
+/* Beyond code strip */
+.beyond-strip {
+  margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.4rem; border: 1px dashed var(--border-hi); border-radius: var(--r-lg);
+}
+.beyond-label {
+  font-family: var(--font-alt); font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold);
+}
+.beyond-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.beyond-chips li {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem;
+  border-radius: var(--r-full); background: var(--surface); border: 1px solid var(--border);
+  color: var(--text-muted); font-size: 0.82rem;
+}
+.beyond-chips i { color: var(--gold); font-size: 0.78rem; }
+
+/* Project cards */
+.projects-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.project-card { display: flex; flex-direction: column; }
+.project-thumb {
+  display: block; width: calc(100% + 4rem); max-width: none; height: auto; aspect-ratio: 16 / 9;
+  object-fit: cover; margin: -2rem -2rem 1.25rem; border-bottom: 1px solid var(--border);
+}
+.project-badge { align-self: flex-start; }
+.project-impact { color: var(--gold-light); font-size: 0.88rem; font-weight: 500; }
+.project-impact i { color: var(--gold); margin-right: 0.25rem; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 1.1rem; }
+.project-action {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.95rem;
+  border-radius: var(--r-full); border: 1px solid var(--border-hi);
+  color: var(--text); font-size: 0.82rem; font-weight: 600; text-decoration: none;
+  transition: background 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth);
+}
+.project-action:hover, .project-action:focus-visible { background: var(--gold); color: #050508; }

@@ -39,7 +39,7 @@
     <meta property="og:url" content="https://joyeljoejosh.vercel.app/">
     <meta property="og:title" content="Joyel Joe Josh | Full-Stack Web Developer, UI/UX Designer & Tech Founder">
     <meta property="og:description"
-        content="B.Tech student, aspiring tech tycoon, full-stack web developer, UI/UX designer, and software engineer in India. Building scalable systems and digital empires.">
+        content="Second-year B.Tech CSE student and full-stack (MERN) developer at Coligo, India. Building fast, production-ready web apps, APIs and dashboards.">
     <meta property="og:image" content="https://joyeljoejosh.vercel.app/og-cover.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -53,7 +53,7 @@
     <meta name="twitter:creator" content="@joyeljoejosh">
     <meta name="twitter:title" content="Joyel Joe Josh | Full-Stack Web Developer, UI/UX Designer & Tech Founder">
     <meta name="twitter:description"
-        content="B.Tech student & aspiring tech tycoon. Building scalable systems, creative solutions and digital empires.">
+        content="Second-year B.Tech CSE student and full-stack developer at Coligo. Building production-ready web apps, APIs and dashboards.">
     <meta name="twitter:image" content="https://joyeljoejosh.vercel.app/og-cover.png">
     <meta name="twitter:image:alt" content="Joyel Joe Josh — Portfolio">
 
@@ -72,7 +72,7 @@
 
     <!-- ══ FONTS ══ -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
     <!-- ══ CRITICAL STYLES ══ -->
@@ -81,7 +81,7 @@
     <noscript>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     </noscript>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home.css">
 
     <!-- ══ JSON-LD STRUCTURED DATA ══ -->
     <script type="application/ld+json">
@@ -92,6 +92,7 @@
         "url": "https://joyeljoejosh.vercel.app/",
         "image": "https://joyeljoejosh.vercel.app/og-cover.png",
         "jobTitle": "Full-Stack Web Developer & BTech Computer Science Student",
+        "worksFor": { "@type": "Organization", "name": "Coligo" },
         "description": "Joyel Joe Josh is a BTech Computer Science student and Full-Stack Developer specializing in scalable web applications and software engineering.",
         "nationality": "Indian",
         "knowsLanguage": ["English", "Hindi", "Malayalam"],
@@ -119,7 +120,7 @@
             "@type": "WebSite",
             "name": "Joyel Joe Josh Portfolio",
             "url": "https://joyeljoejosh.vercel.app/",
-            "description": "Personal portfolio website of Joyel Joe Josh — B.Tech student, full-stack web developer, UI/UX designer, software engineer, and tech founder in India.",
+            "description": "Personal portfolio website of Joyel Joe Josh — B.Tech student, full-stack web developer, UI/UX designer, and software engineer in India.",
             "author": {
                 "@type": "Person",
                 "name": "Joyel Joe Josh"
@@ -164,614 +165,217 @@
 </head>
 
 <body>
+    <a href="#work" class="skip-link">Skip to work</a>
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
 
-    <!-- ── SKIP TO CONTENT (Accessibility) ── -->
-    <a href="#hero" class="skip-link">Skip to main content</a>
-
-    <!-- ── PRELOADER ── -->
-    <div id="preloader" role="status" aria-label="Loading portfolio">
-        <div class="preloader-inner">
-            <div class="preloader-logo" aria-hidden="true">JJJ<span class="pl-dot">.</span></div>
-            <div class="preloader-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                <div class="preloader-fill"></div>
-            </div>
-            <div class="preloader-counter" aria-hidden="true">000</div>
-            <p class="preloader-label">Loading</p>
-        </div>
-    </div>
-
-    <!-- ── CURSOR ── -->
-    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-
-    <!-- ── SCROLL PROGRESS ── -->
-    <div class="scroll-progress-bar" id="scrollProgress" role="progressbar" aria-label="Page scroll progress"
-        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
-
-    <!-- ── GLOBAL BACKGROUND CANVAS ── -->
-    <canvas id="globalParticles" aria-hidden="true"></canvas>
-
-    <!-- ── NAV ── -->
-    <header id="nav" role="banner">
-        <nav class="nav-inner" role="navigation" aria-label="Main navigation">
-            <a href="#hero" class="nav-logo" aria-label="Joyel Joe Josh — Home">JOYEL<span class="logo-dot"
-                    aria-hidden="true">.</span></a>
-
-            <ul class="nav-links" id="navLinks" role="list">
-                <li role="listitem"><a href="#hero" class="nav-link" data-label="Home">Home</a></li>
-                <li role="listitem"><a href="#about" class="nav-link" data-label="About">About</a></li>
-                <li role="listitem"><a href="#skills" class="nav-link" data-label="Skills">Skills</a></li>
-                <li role="listitem"><a href="#projects" class="nav-link" data-label="Projects">Projects</a></li>
-                <li role="listitem"><a href="#contact" class="nav-link" data-label="Contact">Contact</a></li>
-            </ul>
-
-            <div class="nav-actions">
-                <div class="theme-switch-container">
-                    <label class="uiverse-box" for="themeCheckbox" title="Switch Theme">
-                        <div class="uiverse-dot"></div>
-                        <div class="uiverse-label">
-                            <input type="checkbox" id="themeCheckbox" class="uiverse-hidden-input theme-sync" />
-                            <div class="uiverse-rocket">
-                                <div class="uiverse-triangle"></div>
-                                <div class="uiverse-wing-1"></div>
-                                <div class="uiverse-wing-2"></div>
-                            </div>
-                        </div>
-                        <div class="uiverse-line"></div>
-                    </label>
-                </div>
-
-                <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false"
-                    aria-controls="mobileDrawer">
-                    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-                </button>
-            </div>
+    <header class="hud-top">
+        <a href="#top" class="brand">JOYEL.DEV</a>
+        <nav class="hud-nav" aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#experience" class="hide-sm">Experience</a>
+            <a href="#contact">Contact</a>
+            <a href="/resume.pdf" target="_blank" rel="noopener">Resume</a>
+            <button type="button" id="themeBtn" class="hide-sm" aria-label="Toggle light and dark theme">Theme[A]</button>
         </nav>
     </header>
 
-    <!-- ── MOBILE DRAWER ── -->
-    <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
-        <ul role="list">
-            <li><a href="#hero" class="drawer-link">Home</a></li>
-            <li><a href="#about" class="drawer-link">About</a></li>
-            <li><a href="#skills" class="drawer-link">Skills</a></li>
-            <li><a href="#projects" class="drawer-link">Projects</a></li>
-            <li><a href="#contact" class="drawer-link">Contact</a></li>
-        </ul>
-
+    <div class="hud-bottom" aria-hidden="true">
+        <span id="clock">GMT+5:30 IN --:--</span>
+        <span id="coords" class="hide-sm">0000 X 0000 Y</span>
+        <span class="globe"></span>
     </div>
 
-    <main>
-        <!-- ══════════════════════════════════════
-             HERO SECTION
-        ══════════════════════════════════════ -->
-        <section id="hero" class="section hero-section" aria-label="Hero — Introduction">
-            <!-- Floating decorative shapes (hidden from screen readers) -->
-            <div class="hero-shape shape-1" aria-hidden="true"></div>
-            <div class="hero-shape shape-2" aria-hidden="true"></div>
-            <div class="hero-shape shape-3" aria-hidden="true"></div>
-
-            <div class="section-inner">
-                <div class="hero-content">
-                    <div class="hero-eyebrow gsap-hero-eyebrow">
-                        <span class="eyebrow-dot"></span>
-                        <span>Available for Opportunities</span>
-                    </div>
-
-                    <h1 class="hero-headline">
-                        <span class="line-wrap"><span class="gsap-hero-line">Joyel Joe Josh</span></span>
-                    </h1>
-
-                    <h2 class="sr-only"
-                        style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">
-                        Full-Stack Web Developer & BTech Computer Science Student
-                    </h2>
-
-                    <div class="hero-tagline gsap-hero-eyebrow" aria-label="jack of trades. master of vision">
-                        <span class="tagline-text">jack of trades <span class="tagline-accent">&middot;</span> master of
-                            vision</span>
-                    </div>
-
-
-                    <div class="hero-role gsap-hero-role">
-                        <span class="role-prefix">I build </span>
-                        <span class="role-cycle" id="roleCycle">systems.</span>
-                    </div>
-
-                    <p class="hero-desc gsap-hero-desc">
-                        B.Tech student, software engineer &amp; aspiring tech tycoon. Turning ideas into scalable
-                        <strong>web applications</strong> and digital experiences,
-                        one elegant line of code at a time.
-                    </p>
-
-                    <div class="hero-actions gsap-hero-actions">
-                        <a href="#projects" class="btn btn-primary magnetic">View My Work</a>
-                        <a href="#contact" class="btn btn-ghost magnetic">Let's Talk &nbsp;<i
-                                class="fas fa-arrow-right"></i></a>
-                    </div>
-
-                    <div class="hero-stats gsap-hero-stats">
-                        <div class="stat">
-                            <span class="stat-num">1st</span>
-                            <span class="stat-label">Year B.Tech</span>
-                        </div>
-                        <div class="stat-divider"></div>
-                        <div class="stat">
-                            <span class="stat-num">10+</span>
-                            <span class="stat-label">Skills Mastered</span>
-                        </div>
-                        <div class="stat-divider"></div>
-                        <div class="stat">
-                            <span class="stat-num">∞</span>
-                            <span class="stat-label">Ambition</span>
-                        </div>
-                    </div>
+    <main id="top">
+        <!-- HERO -->
+        <section class="hero wrap" aria-label="Introduction">
+            <div class="blob" aria-hidden="true"></div>
+            <canvas id="hero3d" aria-hidden="true"></canvas>
+            <div class="cols">
+                <div>
+                    <h1 class="hero-title">Joyel Joe Josh<br>Full-Stack Developer</h1>
+                    <span class="status"><i></i>Open to internships</span>
                 </div>
-
-                <div class="hero-visual gsap-hero-visual" id="orbitSystem">
-                    <!-- Core glow rings (decorative pulse) -->
-                    <div class="avatar-ring ring-outer"></div>
-                    <div class="avatar-ring ring-mid"></div>
-                    <div class="avatar-ring ring-inner"></div>
-
-                    <!-- JJJ core -->
-                    <div class="avatar-core">
-                        <span class="avatar-initials">JJJ</span>
-                        <div class="core-glow"></div>
-                    </div>
-
-                    <!-- ── INNER RING — Skills (7 planets, ~51.4° apart) ── -->
-                    <div class="orbit-ring ring-skills" id="ringSkills" aria-label="Skills orbit">
-                        <div class="orbit-planet" data-name="HTML / CSS" data-desc="Structure &amp; Design">
-                            <div class="planet-icon"><i class="fab fa-html5"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">HTML / CSS</span><span
-                                    class="pt-desc">Structure &amp; Design</span></div>
-                        </div>
-                        <div class="orbit-planet" data-name="JavaScript" data-desc="Interactive Logic">
-                            <div class="planet-icon"><i class="fab fa-js"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">JavaScript</span><span
-                                    class="pt-desc">Interactive Logic</span></div>
-                        </div>
-                        <div class="orbit-planet" data-name="Python" data-desc="Backend &amp; Scripts">
-                            <div class="planet-icon"><i class="fab fa-python"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">Python</span><span class="pt-desc">Backend
-                                    &amp; Scripts</span></div>
-                        </div>
-                        <div class="orbit-planet" data-name="Java" data-desc="Enterprise Core">
-                            <div class="planet-icon"><i class="fab fa-java"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">Java</span><span class="pt-desc">Enterprise
-                                    Core</span></div>
-                        </div>
-                        <div class="orbit-planet" data-name="SQL" data-desc="Data Management">
-                            <div class="planet-icon"><i class="fas fa-database"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">SQL</span><span class="pt-desc">Data
-                                    Management</span></div>
-                        </div>
-                        <div class="orbit-planet" data-name="UI/UX Design" data-desc="Intuitive Flows">
-                            <div class="planet-icon"><i class="fas fa-bezier-curve"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">UI/UX Design</span><span
-                                    class="pt-desc">Intuitive Flows</span></div>
-                        </div>
-                        <div class="orbit-planet" data-name="Graphics Design" data-desc="Creative Ads">
-                            <div class="planet-icon"><i class="fas fa-pen-nib"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">Graphics Design</span><span
-                                    class="pt-desc">Creative Ads</span></div>
-                        </div>
-                    </div>
-
-                    <!-- ── OUTER RING — Projects (6 planets, spaced 60° apart) ── -->
-                    <div class="orbit-ring ring-projects" id="ringProjects" aria-label="Projects orbit">
-                        <div class="orbit-planet" data-name="Photo Editing" data-desc="Visual Magic">
-                            <div class="planet-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">Photo Editing</span><span
-                                    class="pt-desc">Visual Magic</span></div>
-                        </div>
-                        <div class="orbit-planet" data-name="Video Editing" data-desc="Storytelling">
-                            <div class="planet-icon"><i class="fas fa-clapperboard"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">Video Editing</span><span
-                                    class="pt-desc">Storytelling</span></div>
-                        </div>
-                        <div class="orbit-planet" data-name="Sales" data-desc="Closing Deals">
-                            <div class="planet-icon"><i class="fas fa-handshake"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">Sales</span><span class="pt-desc">Closing
-                                    Deals</span></div>
-                        </div>
-                        <div class="orbit-planet" data-name="Event Mgr" data-desc="Planning &amp; Exec">
-                            <div class="planet-icon"><i class="fas fa-calendar-check"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">Event Mgr</span><span class="pt-desc">Planning
-                                    &amp; Exec</span></div>
-                        </div>
-                        <div class="orbit-planet" data-name="Event Tech" data-desc="AV &amp; Production">
-                            <div class="planet-icon"><i class="fas fa-sliders"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">Event Tech</span><span class="pt-desc">AV
-                                    &amp; Production</span></div>
-                        </div>
-                        <div class="orbit-planet" data-name="Community Build" data-desc="Discord Architect">
-                            <div class="planet-icon"><i class="fab fa-discord"></i></div>
-                            <div class="planet-tooltip"><span class="pt-name">Community Build</span><span
-                                    class="pt-desc">Discord Architect</span></div>
-                        </div>
-                    </div>
-
-                    <!-- ── MOBILE CARD FALLBACK (shown < 768px) ── -->
-                    <div class="orbit-mobile-cards" aria-label="Skills and projects">
-                        <div class="omc-card"><i class="fab fa-python"></i><span>Python</span></div>
-                        <div class="omc-card"><i class="fab fa-js"></i><span>JavaScript</span></div>
-                        <div class="omc-card"><i class="fab fa-java"></i><span>Java</span></div>
-                        <div class="omc-card"><i class="fas fa-database"></i><span>SQL</span></div>
-                        <div class="omc-card"><i class="fab fa-html5"></i><span>HTML</span></div>
-                        <div class="omc-card"><i class="fab fa-css3-alt"></i><span>CSS</span></div>
-                        <div class="omc-card proj"><i class="fas fa-globe"></i><span>Portfolio</span></div>
-                        <div class="omc-card proj"><i class="fas fa-calendar-alt"></i><span>Event App</span></div>
-                        <div class="omc-card proj"><i class="fas fa-robot"></i><span>AI Scripts</span></div>
-                        <div class="omc-card proj"><i class="fas fa-tools"></i><span>Web Tools</span></div>
-                    </div>
+                <p class="hero-mono">Thinking in systems.<br>Shipping with care.</p>
+                <p class="hero-mono">Second-year B.Tech CSE student, working at Coligo while I study. I build MERN web apps, APIs and business tools that real people use every day.</p>
+            </div>
+            <div>
+                <p class="mega" aria-label="I build web apps that ship to real users">
+                    <span class="line"><span>I build</span></span>
+                    <span class="line"><span class="cycle" id="cycle">Web apps</span></span>
+                    <span class="line"><span>that ship.</span></span>
+                </p>
+                <div class="hero-ctas">
+                    <a href="#work" class="btn btn-accent">Selected work ↓</a>
+                    <a href="/resume.pdf" class="btn" target="_blank" rel="noopener">Resume ↗</a>
+                    <a href="#contact" class="btn">Hire me →</a>
                 </div>
             </div>
-
-
         </section>
 
-        <!-- ══════════════════════════════════════
-             ABOUT SECTION
-        ══════════════════════════════════════ -->
-        <section id="about" class="section about-section">
-            <div class="section-inner">
-                <div class="section-tag gsap-tag">About</div>
-                <h2 class="section-headline gsap-headline">The Mind<br>Behind the Code</h2>
+        <!-- MARQUEE -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>Supabase</span><span>UI/UX</span>
+                <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Python</span><span>PostgreSQL</span><span>UI/UX</span>
+            </div>
+        </div>
 
-                <div class="about-grid">
-                    <div class="about-text gsap-about-text">
-                        <p class="about-lead">
-                            I'm <strong>Joyel Joe Josh</strong> — a first-year <strong>BTech Computer Science
-                                Student</strong> and <strong>Full-Stack Web Developer</strong> dedicated to engineering
-                            scalable digital solutions.
-                        </p>
-                        <p>
-                            My journey as a developer is driven by a passion for solving complex problems. Specialized in
-                            <strong>Software Development</strong>, <strong>Web Development</strong>, and <strong>Data
-                                Analysis</strong>, I build systems that are as efficient as they are beautiful.
-                        </p>
-                        <p>
-                            Whether it's architecting a billing software or tracking athlete performance, my goal is to
-                            deliver excellence in every line of code.
-                        </p>
-                        <div class="about-traits">
-                            <div class="trait"><i class="fas fa-code"></i> Developer</div>
-                            <div class="trait"><i class="fas fa-lightbulb"></i> Innovator</div>
-                            <div class="trait"><i class="fas fa-bolt"></i> Builder</div>
-                            <div class="trait"><i class="fas fa-chess-king"></i> Strategist</div>
-                        </div>
-                    </div>
-
-                    <div class="about-cards gsap-about-cards">
-                        <div class="info-card glass-card">
-                            <div class="info-card-icon"><i class="fas fa-graduation-cap"></i></div>
-                            <h3>Education</h3>
-                            <p>B.Tech — Computer Science</p>
-                            <span class="info-card-meta">2025 – Present</span>
-                        </div>
-                        <div class="info-card glass-card">
-                            <div class="info-card-icon"><i class="fas fa-map-marker-alt"></i></div>
-                            <h3>Location</h3>
-                            <p>India</p>
-                            <span class="info-card-meta">Open to remote</span>
-                        </div>
-                        <div class="info-card glass-card">
-                            <div class="info-card-icon"><i class="fas fa-star"></i></div>
-                            <h3>Focus</h3>
-                            <p>Full-Stack &amp; AI Systems</p>
-                            <span class="info-card-meta">Always learning</span>
-                        </div>
-                        <div class="info-card glass-card">
-                            <div class="info-card-icon"><i class="fas fa-trophy"></i></div>
-                            <h3>Vision</h3>
-                            <p>Tech Founder by 30</p>
-                            <span class="info-card-meta">Non-negotiable</span>
-                        </div>
-                    </div>
+        <!-- ABOUT -->
+        <section class="section wrap" id="about" aria-labelledby="about-h">
+            <div class="cols">
+                <div class="reveal"><span class="label">(01) About</span></div>
+                <div class="reveal">
+                    <h2 id="about-h" class="sr-only">About</h2>
+                    <p class="lead">I build full-stack products end to end: the React interface, the Node/Express API and the database behind it.</p>
+                    <p class="body-mono">Working at Coligo alongside my degree taught me to own deadlines, communicate clearly and learn fast. I want a software / full-stack internship where I can ship real features from week one.</p>
                 </div>
+                <ul class="facts reveal">
+                    <li><span>Education</span><span>B.Tech CSE · 2025–</span></li>
+                    <li><span>Year</span><span>Second</span></li>
+                    <li><span>Currently</span><span>Coligo</span></li>
+                    <li><span>Focus</span><span>MERN · AI</span></li>
+                    <li><span>Based</span><span>India · Remote OK</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- WORK -->
+        <section class="section wrap" id="work" aria-labelledby="work-h">
+            <div class="work-head reveal">
+                <h2 id="work-h" class="big">Selected<br>Work</h2>
+                <span class="label">(02) 4 projects</span>
             </div>
 
-        </section>
-
-        <!-- ══════════════════════════════════════
-             SKILLS SECTION
-        ══════════════════════════════════════ -->
-        <section id="skills" class="section skills-section">
-
-            <div class="section-inner">
-                <div class="section-tag gsap-tag" style="position: relative; z-index: 1;">Arsenal</div>
-                <h2 class="section-headline gsap-headline" style="position: relative; z-index: 1;">What I Wield</h2>
-
-                <div class="skills-categories" style="position: relative; z-index: 1;">
-                    <!-- Tech Skills -->
-                    <div class="skills-group">
-                        <h3 class="skills-group-title gsap-group-title">
-                            <i class="fas fa-microchip"></i> Software Engineering & Web Development
-                        </h3>
-                        <div class="skills-grid">
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fab fa-html5"></i></div>
-                                <h4>HTML / CSS</h4>
-                                <p>Structure &amp; Design</p>
-                                <div class="skill-level" data-level="90"></div>
-                            </div>
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fab fa-js"></i></div>
-                                <h4>JavaScript</h4>
-                                <p>Interactive Logic</p>
-                                <div class="skill-level" data-level="80"></div>
-                            </div>
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fab fa-python"></i></div>
-                                <h4>Python</h4>
-                                <p>Backend &amp; Scripts</p>
-                                <div class="skill-level" data-level="85"></div>
-                            </div>
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fab fa-java"></i></div>
-                                <h4>Java</h4>
-                                <p>Enterprise Core</p>
-                                <div class="skill-level" data-level="70"></div>
-                            </div>
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fas fa-database"></i></div>
-                                <h4>SQL</h4>
-                                <p>Data Management</p>
-                                <div class="skill-level" data-level="75"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Creative Skills -->
-                    <div class="skills-group">
-                        <h3 class="skills-group-title gsap-group-title">
-                            <i class="fas fa-palette"></i> Creative
-                        </h3>
-                        <div class="skills-grid">
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fas fa-bezier-curve"></i></div>
-                                <h4>UI/UX Design</h4>
-                                <p>Intuitive Flows</p>
-                                <div class="skill-level" data-level="88"></div>
-                            </div>
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fas fa-pen-nib"></i></div>
-                                <h4>Graphics Design</h4>
-                                <p>Creative Ads</p>
-                                <div class="skill-level" data-level="82"></div>
-                            </div>
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
-                                <h4>Photo Editing</h4>
-                                <p>Visual Magic</p>
-                                <div class="skill-level" data-level="85"></div>
-                            </div>
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fas fa-clapperboard"></i></div>
-                                <h4>Video Editing</h4>
-                                <p>Storytelling</p>
-                                <div class="skill-level" data-level="78"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Business Skills -->
-                    <div class="skills-group">
-                        <h3 class="skills-group-title gsap-group-title">
-                            <i class="fas fa-chart-line"></i> Business
-                        </h3>
-                        <div class="skills-grid">
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fas fa-handshake"></i></div>
-                                <h4>Sales</h4>
-                                <p>Closing Deals</p>
-                                <div class="skill-level" data-level="80"></div>
-                            </div>
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fas fa-calendar-check"></i></div>
-                                <h4>Project &amp; Event Mgr</h4>
-                                <p>Planning &amp; Exec</p>
-                                <div class="skill-level" data-level="90"></div>
-                            </div>
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fas fa-sliders"></i></div>
-                                <h4>Event Tech Lead</h4>
-                                <p>AV &amp; Production</p>
-                                <div class="skill-level" data-level="85"></div>
-                            </div>
-                            <div class="skill-card glass-card gsap-skill">
-                                <div class="skill-icon"><i class="fab fa-discord"></i></div>
-                                <h4>Community Build</h4>
-                                <p>Discord Architect</p>
-                                <div class="skill-level" data-level="88"></div>
-                            </div>
-                        </div>
-                    </div>
+            <article class="tile reveal">
+                <div class="tile-info">
+                    <span class="idx">001 / SaaS · Multi-tenant</span>
+                    <p>Stock management for retail baby shops: a central Store Room feeds each store, with separate portals for store-room managers, store staff and owners.</p>
+                    <p class="impact">Barcode scanning and labels, restock requests, returns, reports and an append-only stock ledger. Installs as a PWA.</p>
+                    <p class="stack">Next.js · Supabase (Postgres + RLS) · Tailwind · shadcn/ui</p>
+                    <div class="links"><a href="https://boon-inventory.vercel.app" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/J0ycode/boon-inventory" target="_blank" rel="noopener">Code ↗</a></div>
                 </div>
-            </div>
-
-
-        </section>
-
-        <!-- ══════════════════════════════════════
-             PROJECTS SECTION
-        ══════════════════════════════════════ -->
-        <section id="projects" class="section projects-section">
-            <div class="section-inner">
-                <div class="section-tag gsap-tag">Work</div>
-                <h2 class="section-headline gsap-headline">Featured Web Development Projects</h2>
-
-                <div class="projects-grid">
-                    <div class="project-card glass-card gsap-project" data-index="0">
-                        <div class="project-glow"></div>
-                        <div class="project-header">
-                            <div class="project-icon-wrap">
-                                <i class="fas fa-rocket"></i>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/J0ycode/tjrubbers" target="_blank" class="project-link-btn"
-                                    aria-label="Source Code"><i class="fas fa-arrow-right"></i></a>
-                            </div>
-                        </div>
-                        <h3>TJ Rubbers Billing Software</h3>
-                        <p>A custom enterprise billing and inventory management solution for the rubber industry.</p>
-                        <div class="project-tags">
-                            <span>Python</span><span>PostgreSQL</span><span>React</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card glass-card gsap-project featured" data-index="1">
-                        <div class="project-glow"></div>
-                        <div class="project-header">
-                            <div class="project-icon-wrap">
-                                <i class="fas fa-laptop-code"></i>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/J0ycode/joshyjosephsportfolio" target="_blank"
-                                    class="project-link-btn" aria-label="Live Demo"><i
-                                        class="fas fa-external-link-alt"></i></a>
-                                <a href="https://github.com/J0ycode/joshyjosephsportfolio" target="_blank"
-                                    class="project-link-btn" aria-label="Source Code"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-badge">Featured</div>
-                        <h3>Premium Web Development Portfolio</h3>
-                        <p>This premium frontend portfolio — designed from scratch by me as a UI/UX designer and web
-                            developer using GSAP animations, vanilla Javascript, and a luxury startup aesthetic.</p>
-                        <div class="project-tags">
-                            <span>HTML</span><span>CSS</span><span>Vanilla JS</span><span>GSAP</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card glass-card gsap-project" data-index="2">
-                        <div class="project-glow"></div>
-                        <div class="project-header">
-                            <div class="project-icon-wrap">
-                                <i class="fas fa-chart-pie"></i>
-                            </div>
-                            <div class="project-links">
-                                <a href="/projects/gym-workout-tracker" class="project-link-btn"
-                                    aria-label="Project Details"><i class="fas fa-arrow-right"></i></a>
-                            </div>
-                        </div>
-                        <h3>Gym Workout Tracker</h3>
-                        <p>High-performance fitness application with automated routine tracking and progress charts.</p>
-                        <div class="project-tags">
-                            <span>React</span><span>Firebase</span><span>Chart.js</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="projects-cta gsap-projects-cta">
-                    <p>More projects brewing in the lab.</p>
-                    <a href="https://github.com/J0ycode" target="_blank" class="btn btn-ghost magnetic">
-                        <i class="fab fa-github"></i> &nbsp; View GitHub
+                <div>
+                    <a class="tile-media staged" href="https://github.com/J0ycode/boon-inventory" target="_blank" rel="noopener" aria-label="BoonBaby Store Manager code on GitHub">
+                        <span class="tag">Full-stack product</span>
+                        <span class="cover cover-teal" aria-hidden="true"><span class="cover-word">BOONCORE</span><span class="cover-chip chip-0">Next.js</span><span class="cover-chip chip-1">Supabase</span><span class="cover-chip chip-2">PWA</span></span><span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span class="frame-url">boon-inventory.vercel.app</span></span><img src="/projects/shots/boon.png" alt="BoonBaby Store Manager sign-in screen" loading="lazy" width="1440" height="900"></span>
                     </a>
+                    <div class="tile-meta"><h3>BoonBaby Store Manager</h3><span class="mono">2026</span></div>
                 </div>
-            </div>
+            </article>
 
+            <article class="tile reveal">
+                <div class="tile-info">
+                    <span class="idx">002 / Web app · EdTech</span>
+                    <p>A private class library that puts every recorded class in one organised place, with a proper login, watch-progress tracking and an admin panel.</p>
+                    <p class="impact">Embedded video and PDF notes, per-user progress, admin content management.</p>
+                    <p class="stack">Next.js · React · Vercel Blob · PDF.js</p>
+                    <div class="links"><a href="https://github.com/J0ycode/class-hub" target="_blank" rel="noopener">Code ↗</a></div>
+                </div>
+                <div>
+                    <a class="tile-media staged" href="https://github.com/J0ycode/class-hub" target="_blank" rel="noopener" aria-label="Class Hub code on GitHub">
+                        <span class="tag">Coding project</span>
+                        <span class="cover cover-blue" aria-hidden="true"><span class="cover-word">CLASSHUB</span><span class="cover-chip chip-0">Next.js</span><span class="cover-chip chip-1">Vercel Blob</span><span class="cover-chip chip-2">Admin</span></span><span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span class="frame-url">github.com/J0ycode/class-hub</span></span><img src="/projects/shots/classhub.png" alt="Class Hub GitHub repository" loading="lazy" width="1440" height="900"></span>
+                    </a>
+                    <div class="tile-meta"><h3>Class Hub</h3><span class="mono">2026</span></div>
+                </div>
+            </article>
+
+            <article class="tile reveal">
+                <div class="tile-info">
+                    <span class="idx">003 / Event platform</span>
+                    <p>Cinematic registration site for the igniteX hackathon: animated hero, smart countdowns and a multi-step team registration flow.</p>
+                    <p class="impact">Auth, team registration, payment verification, QR tickets and emailed certificates.</p>
+                    <p class="stack">React · TypeScript · Vite · Tailwind · Framer Motion · Supabase</p>
+                    <div class="links"><a href="https://github.com/J0ycode/ignitex-website" target="_blank" rel="noopener">Code ↗</a></div>
+                </div>
+                <div>
+                    <a class="tile-media staged" href="https://github.com/J0ycode/ignitex-website" target="_blank" rel="noopener" aria-label="igniteX website code on GitHub">
+                        <span class="tag">Event project</span>
+                        <span class="cover cover-ember" aria-hidden="true"><span class="cover-word">IGNITEX</span><span class="cover-chip chip-0">React</span><span class="cover-chip chip-1">Supabase</span><span class="cover-chip chip-2">QR tickets</span></span><span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span class="frame-url">github.com/J0ycode/ignitex-website</span></span><img src="/projects/shots/ignitex.png" alt="igniteX website GitHub repository" loading="lazy" width="1440" height="900"></span>
+                    </a>
+                    <div class="tile-meta"><h3>igniteX Hackathon</h3><span class="mono">2026</span></div>
+                </div>
+            </article>
+
+            <article class="tile reveal">
+                <div class="tile-info">
+                    <span class="idx">004 / Full-stack · OOP</span>
+                    <p>Multi-gateway payment terminal (card, PayPal, bank transfer) running through one queue to demonstrate object-oriented polymorphism in a live app.</p>
+                    <p class="impact">Express API, MongoDB persistence and automated Puppeteer end-to-end tests.</p>
+                    <p class="stack">JavaScript · Node.js · Express · MongoDB · Puppeteer</p>
+                    <div class="links"><a href="https://paymentterminal-one.vercel.app" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/J0ycode/payment-terminal" target="_blank" rel="noopener">Code ↗</a></div>
+                </div>
+                <div>
+                    <a class="tile-media staged" href="https://paymentterminal-one.vercel.app" target="_blank" rel="noopener" aria-label="Payment Terminal live demo">
+                        <span class="tag">Coding project</span>
+                        <span class="cover cover-lime" aria-hidden="true"><span class="cover-word">PAYMENTS</span><span class="cover-chip chip-0">Express</span><span class="cover-chip chip-1">MongoDB</span><span class="cover-chip chip-2">E2E tests</span></span><span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span class="frame-url">paymentterminal-one.vercel.app</span></span><img src="/projects/shots/payterm.png" alt="Payment Terminal app with payment form and ledger" loading="lazy" width="1440" height="900"></span>
+                    </a>
+                    <div class="tile-meta"><h3>Payment Terminal</h3><span class="mono">2026</span></div>
+                </div>
+            </article>
+
+            <div class="reveal"><a href="https://github.com/J0ycode" class="btn" target="_blank" rel="noopener">More on GitHub ↗</a></div>
         </section>
 
-        <!-- ══════════════════════════════════════
-             CONTACT SECTION
-        ══════════════════════════════════════ -->
-        <section id="contact" class="section contact-section">
-            <div class="contact-bg-text">CONNECT</div>
+        <!-- EXPERIENCE -->
+        <section class="section wrap" id="experience" aria-labelledby="exp-h">
+            <div class="work-head reveal">
+                <h2 id="exp-h" class="big">Experience</h2>
+                <span class="label">(03) Timeline</span>
+            </div>
+            <ol class="rows">
+                <li class="row reveal"><h3>Coligo</h3><span class="mono">Present</span><p>Working on a professional team alongside full-time study: real codebases, real deadlines.</p></li>
+                <li class="row reveal"><h3>TJ Rubbers</h3><span class="mono">Client project</span><p>Designed and built the billing, invoicing and stock system the business runs on.</p></li>
+                <li class="row reveal"><h3>B.Tech CSE</h3><span class="mono">2025 – Present</span><p>Data structures, algorithms, databases and software engineering, applied in every project.</p></li>
+                <li class="row reveal"><h3>Community &amp; Events</h3><span class="mono">Ongoing</span><p>Event tech lead, AV production, and building and moderating Discord communities.</p></li>
+            </ol>
+        </section>
 
-            <div class="section-inner">
-                <div class="section-tag gsap-tag">Contact</div>
-                <h2 class="section-headline gsap-headline">Let's Build<br>Something Great</h2>
-
-                <div class="contact-grid">
-                    <div class="contact-info gsap-contact-left">
-                        <p class="contact-lead">
-                            Have an idea, opportunity, or just want to talk tech? My inbox is
-                            always open. Let's make something remarkable together.
-                        </p>
-
-                        <div class="contact-links">
-                            <a href="mailto:joyel2me@gmail.com" class="contact-link magnetic">
-                                <div class="contact-link-icon"><i class="fas fa-envelope"></i></div>
-                                <div>
-                                    <span class="contact-link-label">Email</span>
-                                    <span class="contact-link-value">joyel2me@gmail.com</span>
-                                </div>
-                            </a>
-                            <a href="https://linkedin.com" target="_blank" class="contact-link magnetic">
-                                <div class="contact-link-icon"><i class="fab fa-linkedin-in"></i></div>
-                                <div>
-                                    <span class="contact-link-label">LinkedIn</span>
-                                    <span class="contact-link-value">Joyel Joe Josh</span>
-                                </div>
-                            </a>
-                            <a href="https://github.com/J0ycode" target="_blank" class="contact-link magnetic">
-                                <div class="contact-link-icon"><i class="fab fa-github"></i></div>
-                                <div>
-                                    <span class="contact-link-label">GitHub</span>
-                                    <span class="contact-link-value">github.com/J0ycode</span>
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="social-row">
-                            <a href="#" class="social-btn magnetic" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="social-btn magnetic" aria-label="Instagram"><i
-                                    class="fab fa-instagram"></i></a>
-                            <a href="#" class="social-btn magnetic" aria-label="Discord"><i class="fab fa-discord"></i></a>
-                        </div>
-                    </div>
-
-                    <div class="contact-form-wrap glass-card gsap-contact-right">
-                        <form class="contact-form" id="contactForm" novalidate>
-                            <div class="form-field">
-                                <label for="cf-name">Your Name</label>
-                                <input type="text" id="cf-name" name="name" placeholder="John Doe" required>
-                            </div>
-                            <div class="form-field">
-                                <label for="cf-email">Email Address</label>
-                                <input type="email" id="cf-email" name="email" placeholder="john@example.com" required>
-                            </div>
-                            <div class="form-field">
-                                <label for="cf-subject">Subject</label>
-                                <input type="text" id="cf-subject" name="subject" placeholder="Project Collaboration">
-                            </div>
-                            <div class="form-field">
-                                <label for="cf-message">Message</label>
-                                <textarea id="cf-message" name="message" rows="5" placeholder="Tell me about your idea..."
-                                    required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary magnetic" id="submitBtn">
-                                Send Message &nbsp;<i class="fas fa-paper-plane"></i>
-                            </button>
-                        </form>
-                    </div>
+        <!-- STACK -->
+        <section class="section wrap" id="stack" aria-labelledby="stack-h">
+            <div class="cols">
+                <div class="reveal"><span class="label">(04) Stack</span><h2 id="stack-h" class="big" style="margin-top:16px">Stack</h2></div>
+                <div class="reveal">
+                    <div class="stack-group"><span class="label">Languages</span><ul class="chips"><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Java</li><li>C</li><li>Dart</li><li>SQL</li><li>HTML/CSS</li></ul></div>
+                    <div class="stack-group"><span class="label">Frontend</span><ul class="chips"><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>Framer Motion</li><li>GSAP</li><li>Three.js</li><li>Flutter</li></ul></div>
+                </div>
+                <div class="reveal">
+                    <div class="stack-group"><span class="label">Backend &amp; data</span><ul class="chips"><li>Node.js</li><li>Express</li><li>FastAPI</li><li>MongoDB</li><li>PostgreSQL</li><li>Supabase</li><li>Firebase</li><li>REST APIs</li><li>JWT auth</li></ul></div>
+                    <div class="stack-group"><span class="label">DevOps &amp; tools</span><ul class="chips"><li>Git</li><li>GitHub</li><li>GitHub Actions</li><li>Docker</li><li>CI/CD</li><li>Linux</li><li>Vercel</li><li>Puppeteer</li><li>Figma</li></ul></div>
+                    <div class="stack-group"><span class="label">Beyond code</span><ul class="chips dim"><li>Graphic design</li><li>Photo/Video</li><li>Sales</li><li>Events</li><li>Community</li></ul></div>
                 </div>
             </div>
+        </section>
 
+        <!-- CONTACT -->
+        <section class="section wrap contact" id="contact" aria-labelledby="contact-h">
+            <h2 id="contact-h" class="big reveal">Let's build<br>something real</h2>
+            <div class="cols">
+                <div class="reveal">
+                    <span class="label">(05) Contact</span>
+                    <p class="body-mono" style="margin-top:16px">Hiring for an internship, or need a web app built? I usually reply within a day.</p>
+                    <a class="mail" href="mailto:joyel2me@gmail.com">joyel2me@gmail.com</a>
+                    <div class="links" style="margin-top:32px"><a href="https://github.com/J0ycode" target="_blank" rel="noopener">GitHub ↗</a><a href="/resume.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
+                </div>
+                <div class="hide-sm" aria-hidden="true"></div>
+                <form class="cf reveal" id="contactForm">
+                    <label for="cf-name">Name</label><input id="cf-name" name="name" required autocomplete="name">
+                    <label for="cf-email">Email</label><input id="cf-email" name="email" type="email" required autocomplete="email">
+                    <label for="cf-subject">Subject</label><input id="cf-subject" name="subject" placeholder="Internship opportunity">
+                    <label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="4" required></textarea>
+                    <button type="submit" class="btn btn-accent">Send message →</button>
+                </form>
+            </div>
         </section>
     </main>
 
-    <!-- ── FOOTER ── -->
-    <footer id="footer">
-        <div class="footer-inner">
-            <div class="footer-logo">JOYEL<span class="logo-dot">.</span></div>
-            <p class="footer-copy">© 2026 Joyel Joe Josh. Built for the Empire.</p>
-            <p class="footer-sub">Designed &amp; Developed with obsession.</p>
-        </div>
-        <div class="footer-line"></div>
+    <footer class="foot">
+        <span>JOYEL©2026</span>
+        <span>Designed &amp; built by Joyel Joe Josh</span>
     </footer>
 
-    <!-- Three.js -->
-    <script src="https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.min.js" crossorigin="anonymous"></script>
-    <!-- Lenis Smooth Scroll -->
-    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" crossorigin="anonymous"></script>
-    <!-- GSAP CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js" crossorigin="anonymous"></script>
-    <script src="script.js"></script>
+    <script src="home.js" defer></script>
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
+    <script type="module" src="hero3d.js"></script>
 </body>
-
 </html>
