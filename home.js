@@ -10,7 +10,7 @@
   const themeBtn = $('#themeBtn');
   const setTheme = t => {
     root.dataset.theme = t;
-    if (themeBtn) themeBtn.textContent = t === 'light' ? 'Theme[B]' : 'Theme[A]';
+    if (themeBtn) themeBtn.textContent = t === 'light' ? 'theme:light' : 'theme:dark';
     try { localStorage.setItem('theme', t); } catch (e) { /* storage blocked: theme stays for this visit */ }
   };
   let saved = 'dark';
@@ -66,4 +66,24 @@
     btn.textContent = 'Opening mail app...';
     setTimeout(() => { btn.textContent = orig; }, 4000);
   });
+})();
+
+// Highlight the menu item for the section in view
+(() => {
+  const links = [...document.querySelectorAll('.hud-nav a[href^="#"]')];
+  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const hero = document.querySelector('.hero');
+  if (hero) targets.push(hero);
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const id = en.target.id ? '#' + en.target.id : '';
+      links.forEach(a => {
+        if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  targets.forEach(t => spy.observe(t));
 })();

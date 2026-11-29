@@ -88,8 +88,20 @@ function init() {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const mobile = w < 900;
-    group.position.set(mobile ? 1.6 : 3.2, mobile ? -0.6 : -0.4, 0);
-    group.scale.setScalar(mobile ? 0.42 : 1);
+    const slot = document.querySelector('.hero-slot');
+    if (slot && slot.offsetHeight > 0) {
+      // Phone: centre the word inside the reserved slot and fit it to the width
+      const halfH = camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const halfW = halfH * camera.aspect;
+      const cy = slot.offsetTop + slot.offsetHeight / 2;
+      group.position.set(0, (1 - (2 * cy) / h) * halfH, 0);
+      group.scale.setScalar(Math.min((halfW * 2 * 0.8) / 5.9, 0.6));
+      shapes.forEach(m => { m.visible = false; });
+    } else {
+      shapes.forEach(m => { m.visible = true; });
+      group.position.set(mobile ? 1.6 : 3.2, mobile ? -0.6 : -0.4, 0);
+      group.scale.setScalar(mobile ? 0.42 : 1);
+    }
   }
   new ResizeObserver(layout).observe(hero);
   layout();
